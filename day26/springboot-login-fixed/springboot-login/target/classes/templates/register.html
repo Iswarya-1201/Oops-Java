@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="card">
+    <h1>Create Account</h1>
+    <form th:action="@{/register}" th:object="${form}" method="post">
+        <label for="name">Full name</label>
+        <input type="text" id="name" th:field="*{name}" maxlength="50" required>
+        <small class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" th:field="*{email}" maxlength="100" required>
+        <small class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+
+        <label for="collegeName">College name</label>
+        <input type="text" id="collegeName" th:field="*{collegeName}" maxlength="150" required>
+        <small class="field-error" th:if="${#fields.hasErrors('collegeName')}" th:errors="*{collegeName}"></small>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" th:field="*{password}" minlength="6" maxlength="64" required>
+        <small class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" th:field="*{confirmPassword}" maxlength="64" required>
+        <small class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></small>
+
+        <button type="submit">Register</button>
+    </form>
+    <p class="switch">Already registered? <a th:href="@{/login}">Login</a></p>
+</main>
+</body>
+</html>
